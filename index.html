@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>曲線 — Сенсей Безьє</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&family=Zen+Maru+Gothic:wght@400;500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- ==================== WELCOME SCREEN ==================== -->
+    <section id="screen-welcome" class="screen screen--welcome is-active" aria-label="Вітання">
+      <div class="welcome-card">
+        <div class="welcome-header">
+          <div class="hanko-seal" aria-hidden="true" title="曲線 — Криві">
+            <span>曲線</span>
+          </div>
+          <p class="welcome-eyebrow">Інтерактивна математична типографіка</p>
+          <h1 class="welcome-title">
+            <span class="jp-title" lang="ja">曲線</span>
+            <span class="title-sep" aria-hidden="true">—</span>
+            <span class="en-title">Сенсей Безьє</span>
+          </h1>
+          <p class="welcome-subtitle">Допоможіть пану Петру опанувати японський математичний аналіз!</p>
+        </div>
+
+        <div class="welcome-body">
+          <!-- Illustrated Mascot: Pan Petro (full hair, no bald spot!) -->
+          <div class="mascot-stage">
+            <svg class="pan-petro-svg" viewBox="0 0 220 220" width="200" height="200" role="img" aria-label="Пан Петро з пензлем для каліграфії">
+              <!-- Soft ink wash halo -->
+              <circle cx="110" cy="112" r="88" fill="#EFE8DA" />
+              <circle cx="110" cy="112" r="88" fill="none" stroke="#D8CEBC" stroke-width="1.5" stroke-dasharray="6 6" />
+              <!-- Decorative cubic Bézier ribbon behind Pan Petro -->
+              <path d="M 32 146 C 58 64, 152 170, 188 76" fill="none" stroke="#B83B32" stroke-width="2.5" stroke-linecap="round" opacity="0.35" />
+              <circle cx="32" cy="146" r="3.5" fill="#B83B32" opacity="0.55" />
+              <circle cx="188" cy="76" r="3.5" fill="#B83B32" opacity="0.55" />
+
+              <!-- Haori / Robe body -->
+              <path d="M 60 192 C 62 152, 80 138, 110 138 C 140 138, 158 152, 160 192 Z" fill="#2E3642" />
+              <!-- Robe collar (kimono wrap left over right) -->
+              <path d="M 90 139 L 112 172 L 130 139" fill="none" stroke="#F7F3EA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 93 141 L 116 176" stroke="#B83B32" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- Back hair volume behind ears -->
+              <ellipse cx="110" cy="88" rx="39" ry="34" fill="#2B2926" />
+
+              <!-- Head -->
+              <circle cx="110" cy="98" r="34" fill="#FBE5CD" stroke="#2B2926" stroke-width="2.2" />
+
+              <!-- Full lush hair completely covering top of head with soft bangs -->
+              <path d="M 73 96 C 70 66, 86 52, 110 52 C 134 52, 150 66, 147 96 C 141 85, 134 81, 126 84 C 118 78, 104 78, 95 85 C 86 80, 79 86, 73 96 Z" fill="#2B2926" />
+              <!-- Subtle hair highlight -->
+              <path d="M 90 66 Q 110 58 130 66" fill="none" stroke="#4A4640" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+
+              <!-- Red headband (hachimaki) -->
+              <path d="M 75 84 Q 110 76 145 84" fill="none" stroke="#B83B32" stroke-width="5.5" stroke-linecap="round" />
+              <path d="M 143 84 L 161 78 M 144 86 L 159 92" stroke="#B83B32" stroke-width="3.5" stroke-linecap="round" />
+
+              <!-- Round glasses -->
+              <circle cx="96" cy="102" r="10.5" fill="#FFFDF9" fill-opacity="0.65" stroke="#2B2926" stroke-width="2" />
+              <circle cx="124" cy="102" r="10.5" fill="#FFFDF9" fill-opacity="0.65" stroke="#2B2926" stroke-width="2" />
+              <line x1="106.5" y1="102" x2="113.5" y2="102" stroke="#2B2926" stroke-width="2" />
+              <!-- Eyes -->
+              <circle cx="96" cy="102" r="3" fill="#2B2926" />
+              <circle cx="124" cy="102" r="3" fill="#2B2926" />
+              <circle cx="97.2" cy="100.8" r="1" fill="#FFFFFF" />
+              <circle cx="125.2" cy="100.8" r="1" fill="#FFFFFF" />
+              <!-- Rosy cheeks -->
+              <ellipse cx="83" cy="111" rx="5" ry="2.8" fill="#E07A6B" opacity="0.45" />
+              <ellipse cx="137" cy="111" rx="5" ry="2.8" fill="#E07A6B" opacity="0.45" />
+              <!-- Warm smile -->
+              <path d="M 102 117 Q 110 125 118 117" fill="none" stroke="#2B2926" stroke-width="2.2" stroke-linecap="round" />
+
+              <!-- Right hand holding calligraphy brush -->
+              <circle cx="158" cy="154" r="9.5" fill="#FBE5CD" stroke="#2B2926" stroke-width="2" />
+              <!-- Bamboo brush shaft -->
+              <line x1="146" y1="168" x2="180" y2="114" stroke="#7A5230" stroke-width="6" stroke-linecap="round" />
+              <line x1="146" y1="168" x2="180" y2="114" stroke="#9C6B3F" stroke-width="2.5" stroke-linecap="round" />
+              <!-- Brush tip with ink -->
+              <path d="M 178 116 L 190 98 C 192 104, 187 114, 182 119 Z" fill="#1F1D1A" />
+              <path d="M 186 104 L 191 96" stroke="#B83B32" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <div class="mascot-caption">
+              <strong>Пан Петро</strong>
+              <span>Учень кривих Безьє</span>
+            </div>
+          </div>
+
+          <div class="welcome-copy">
+            <div class="target-phrase-preview" aria-label="Цільова фраза: Математичний аналіз">
+              <span class="phrase-kanji" lang="ja">数学的解析</span>
+              <span class="phrase-meaning">Суґакутекі Кайсекі — Математичний аналіз</span>
+            </div>
+            <p class="welcome-desc">
+              Одного дня пан Петро вирушає у Японію, щоб дізнатися, яким же чином там вирішують
+              математичний аналіз. Але для цього йому треба навчитися записувати слово
+              «математичний аналіз» японською за допомогою <strong>кривих Безьє</strong>.
+              Ви — пан Петро! Допоможіть йому опанувати це мистецтво, щоб він зміг поїхати у Японію!
+            </p>
+            <ul class="how-to-list">
+              <li><span class="step-dot">1</span><span>Натискайте на полотно, щоб ставити опорні точки вздовж штриха.</span></li>
+              <li><span class="step-dot">2</span><span>Натисніть <strong>Завершити штрих</strong>, щоб відірвати пензель і почати новий контур.</span></li>
+              <li><span class="step-dot">3</span><span>Напишіть усі 5 ієрогліфів та експортуйте свою векторну каліграфію у SVG або PNG.</span></li>
+            </ul>
+            <div class="welcome-actions">
+              <button id="btn-start" class="btn btn--primary btn--lg" type="button">
+                <span>Почати гру</span>
+                <svg class="icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DRAWING SCREEN ==================== -->
+    <section id="screen-draw" class="screen screen--draw" aria-label="Майстерня малювання">
+      <header class="top-bar">
+        <div class="top-bar__brand">
+          <span class="mini-seal" aria-hidden="true">曲線</span>
+          <div class="brand-text">
+            <span class="brand-name">Сенсей Безьє</span>
+            <span id="char-meta-label" class="char-meta">数 · су (число / математика)</span>
+          </div>
+        </div>
+
+        <div class="progress-block" aria-label="Прогрес ієрогліфів">
+          <div class="progress-pills" id="progress-pills"></div>
+          <span id="progress-counter" class="progress-counter">1 / 5</span>
+        </div>
+
+        <div class="top-bar__right">
+          <button id="btn-math-toggle" class="btn btn--ghost btn--sm" type="button" aria-expanded="false" aria-controls="math-panel">
+            <svg class="icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path d="M3 15 C 6 4, 14 16, 17 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="3" cy="15" r="2" fill="currentColor" />
+              <circle cx="17" cy="5" r="2" fill="currentColor" />
+            </svg>
+            <span>Мат-режим</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <div class="canvas-stage">
+          <div id="canvas-frame" class="canvas-frame">
+            <!-- SVG drawing surface managed by Canvas -->
+            <svg id="drawing-svg" class="drawing-svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Полотно для малювання кривих Безьє">
+              <defs>
+                <!-- Subtle calligraphy guide grid -->
+                <pattern id="washi-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+                  <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#DDD5C5" stroke-width="0.7" />
+                </pattern>
+              </defs>
+              <rect x="0" y="0" width="600" height="600" fill="url(#washi-grid)" />
+              <!-- Traditional genkouyoushi center crosshairs -->
+              <g class="guide-crosshairs" stroke="#CFC5B2" stroke-width="1" stroke-dasharray="6 6" pointer-events="none">
+                <line x1="300" y1="24" x2="300" y2="576" />
+                <line x1="24" y1="300" x2="576" y2="300" />
+                <rect x="36" y="36" width="528" height="528" fill="none" stroke="#D8CEBC" stroke-dasharray="none" stroke-width="1.2" rx="8" />
+              </g>
+
+              <!-- Layer 1: Faint reference character (excluded from export) -->
+              <g id="layer-reference" pointer-events="none">
+                <text id="reference-char" x="300" y="255" text-anchor="middle" dominant-baseline="central" class="reference-kanji" lang="ja"></text>
+              </g>
+
+              <!-- Layer 2: Completed contours -->
+              <g id="layer-completed-strokes"></g>
+
+              <!-- Layer 3: Active contour curve -->
+              <g id="layer-active-stroke"></g>
+
+              <!-- Layer 4: Math Mode overlays (control polygons, tangents, curvature) -->
+              <g id="layer-math-overlay" pointer-events="none"></g>
+
+              <!-- Layer 5: Anchor points & subtle control lines -->
+              <g id="layer-anchors" pointer-events="none"></g>
+            </svg>
+
+            <!-- Subtle floating status hint inside canvas corner -->
+            <div class="canvas-hud">
+              <span id="stroke-stats" class="hud-pill">Штрихів: 0 · Точок: 0</span>
+              <span id="live-score-pill" class="hud-pill hud-pill--score is-hidden">Схожість: —</span>
+            </div>
+
+            <!-- Character Completion Transition Overlay -->
+            <div id="char-transition" class="char-transition" aria-live="polite" hidden>
+              <div class="transition-card">
+                <div class="transition-seal" id="transition-kanji" lang="ja">数</div>
+                <h2 class="transition-title" id="transition-title">Ієрогліф завершено!</h2>
+                <p class="transition-score" id="transition-score"></p>
+                <p class="transition-next" id="transition-next">Далі: 学</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls Dock -->
+          <div class="controls-bar" role="toolbar" aria-label="Керування малюванням">
+            <div class="controls-group">
+              <button id="btn-undo" class="btn btn--secondary" type="button" title="Скасувати останню точку (Ctrl+Z)">
+                <svg class="icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                  <path d="M7 5L3 9l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M3 9h9a4.5 4.5 0 0 1 0 9H9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+                <span>Скасувати</span>
+              </button>
+
+              <button id="btn-clear" class="btn btn--secondary" type="button" title="Очистити поточний ієрогліф">
+                <svg class="icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                  <path d="M5 6h10M8 6V4h4v2M6 6l1 11h6l1-11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Очистити</span>
+              </button>
+            </div>
+
+            <div class="controls-group controls-group--primary">
+              <button id="btn-finish-stroke" class="btn btn--outline" type="button" title="Завершити поточний штрих і почати новий контур (Пробіл / Enter)">
+                <svg class="icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                  <path d="M3 14 Q 8 4, 13 10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                  <path d="M13 15h4M15 13v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+                <span>Завершити штрих</span>
+              </button>
+
+              <button id="btn-finish-char" class="btn btn--primary" type="button">
+                <span>Завершити ієрогліф</span>
+                <svg class="icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                  <path d="M4 10.5l4 4L16 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Math Mode Drawer / Side Panel -->
+        <aside id="math-panel" class="math-panel" aria-label="Панель математичного аналізу" hidden>
+          <div class="math-panel__header">
+            <div>
+              <h2 class="math-panel__title">Мат-режим</h2>
+              <p class="math-panel__sub">Аналіз кубічних кривих Безьє наживо</p>
+            </div>
+            <button id="btn-math-close" class="btn-icon" type="button" aria-label="Закрити мат-режим">✕</button>
+          </div>
+
+          <div class="math-toggles">
+            <label class="toggle-chip">
+              <input type="checkbox" id="chk-handles" checked />
+              <span>Керуючі точки (P₁, P₂)</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chk-tangents" checked />
+              <span>Дотичні B'(t)</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chk-curvature" />
+              <span>Кривина κ(t)</span>
+            </label>
+          </div>
+
+          <!-- Live Segment Inspector -->
+          <div class="math-card math-card--live">
+            <h3>Телеметрія кривої</h3>
+            <div class="telemetry-grid">
+              <div class="telemetry-item">
+                <span class="telemetry-label">Кубічних сегментів</span>
+                <strong id="math-seg-count" class="telemetry-val">0</strong>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Гладкість</span>
+                <strong id="math-continuity" class="telemetry-val">C¹ гладкість</strong>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Макс. |κ(t)|</span>
+                <strong id="math-max-curv" class="telemetry-val">0.000</strong>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Довжина дуги</span>
+                <strong id="math-arc-len" class="telemetry-val">0 пкс</strong>
+              </div>
+            </div>
+            <div class="param-scrubber">
+              <label for="math-t-slider">Параметр <code>t</code> на останньому сегменті: <strong id="math-t-val">0.50</strong></label>
+              <input id="math-t-slider" type="range" min="0" max="1" step="0.02" value="0.5" />
+              <div id="math-sample-readout" class="mono-readout">Поставте 2+ точки, щоб обчислити B(t), B'(t), B''(t).</div>
+            </div>
+          </div>
+
+          <!-- Mathematical Explanations -->
+          <div class="math-concepts">
+            <details open>
+              <summary>1. Параметрична форма кубічної кривої Безьє</summary>
+              <p class="formula-block">B(t) = (1 − t)³P₀ + 3(1 − t)²tP₁ + 3(1 − t)t²P₂ + t³P₃</p>
+              <p>Для <code>t ∈ [0, 1]</code> крива поєднує чотири точки за допомогою поліномів Бернштейна. Вона починається у <code>P₀</code> і закінчується у <code>P₃</code>, плавно притягуючись до керуючих точок <code>P₁</code> та <code>P₂</code>.</p>
+            </details>
+
+            <details>
+              <summary>2. Перша похідна та напрямок дотичної</summary>
+              <p class="formula-block">B'(t) = 3(1 − t)²(P₁ − P₀) + 6(1 − t)t(P₂ − P₁) + 3t²(P₃ − P₂)</p>
+              <p><code>B'(t)</code> — вектор швидкості, дотичний до штриха. При <code>t = 0</code> дотична спрямована від <code>P₀</code> до <code>P₁</code>, а при <code>t = 1</code> — від <code>P₂</code> до <code>P₃</code>.</p>
+            </details>
+
+            <details>
+              <summary>3. Друга похідна та кривина</summary>
+              <p class="formula-block">κ(t) = |x'y'' − y'x''| / (x'² + y'²)^(3/2)</p>
+              <p>Друга похідна <code>B''(t)</code> описує прискорення та вигин. Велика кривина <code>κ(t)</code> відповідає різким поворотам пензля, а <code>κ(t) ≈ 0</code> — майже прямому штриху.</p>
+            </details>
+
+            <details>
+              <summary>4. Гладкість та інтерполяція</summary>
+              <p>Замість ручного налаштування кожної ручки, Сенсей Безьє використовує <strong>доцентровий сплайн Катмулла–Рома</strong>, перетворений на кубічні сегменти Безьє. Сусідні сегменти мають спільну дотичну (<strong>гладкість C¹</strong>), тому крива плавно проходить крізь кожну вашу опорну точку.</p>
+            </details>
+          </div>
+        </aside>
+      </main>
+    </section>
+
+    <!-- ==================== RESULTS SCREEN ==================== -->
+    <section id="screen-results" class="screen screen--results" aria-label="Готова робота">
+      <div class="results-card">
+        <header class="results-header">
+          <div class="hanko-seal hanko-seal--sm" aria-hidden="true"><span>完成</span></div>
+          <div>
+            <p class="welcome-eyebrow">Пан Петро готовий до подорожі у Японію!</p>
+            <h1 class="results-title"><span lang="ja">数学的解析</span> пана Петра</h1>
+            <p id="results-summary-note" class="results-subtitle">Кожен штрих нижче побудовано безпосередньо з ваших кубічних кривих Безьє.</p>
+          </div>
+        </header>
+
+        <!-- Full Phrase Vector Gallery -->
+        <div class="phrase-showcase">
+          <div id="results-phrase-svg-wrap" class="phrase-svg-wrap" aria-label="Ваша завершена векторна каліграфія"></div>
+          <div class="phrase-legend">
+            <span class="phrase-kanji-sm" lang="ja">数学的解析</span>
+            <span id="results-overall-score" class="overall-score-badge"></span>
+          </div>
+        </div>
+
+        <!-- Individual Character Inspector Strip -->
+        <div class="inspector-section">
+          <div class="inspector-header">
+            <h2>Перегляд окремих ієрогліфів</h2>
+            <span class="inspector-hint">Натисніть на будь-який ієрогліф, щоб переглянути його криві та порівняти з еталоном</span>
+          </div>
+          <div id="results-char-cards" class="char-cards-grid"></div>
+        </div>
+
+        <!-- Detailed Modal/Drawer for inspecting a single character -->
+        <div id="inspect-detail" class="inspect-detail" hidden>
+          <div class="inspect-detail__preview" id="inspect-svg-container"></div>
+          <div class="inspect-detail__info">
+            <div class="inspect-detail__top">
+              <h3 id="inspect-title">数 — число</h3>
+              <button id="btn-inspect-close" class="btn-icon" type="button" aria-label="Закрити перегляд">✕</button>
+            </div>
+            <p id="inspect-stats" class="inspect-stats"></p>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chk-inspect-ref" checked />
+              <span>Показати еталон поверх</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Export & Restart Actions -->
+        <footer class="results-actions">
+          <div class="export-group">
+            <button id="btn-export-svg" class="btn btn--primary" type="button">
+              <svg class="icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <path d="M10 3v10M6 9l4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Експортувати SVG</span>
+            </button>
+            <button id="btn-export-png" class="btn btn--outline" type="button">
+              <svg class="icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <rect x="3" y="4" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7" />
+                <circle cx="7.5" cy="8.5" r="1.2" fill="currentColor" />
+                <path d="M4 14l4-4 3 3 2-2 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Експортувати PNG</span>
+            </button>
+          </div>
+
+          <button id="btn-restart" class="btn btn--secondary" type="button">
+            <svg class="icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path d="M4 10a6 6 0 1 0 1.8-4.3L3 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Грати знову</span>
+          </button>
+        </footer>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Modular scripts (works both over HTTP and directly via file://) -->
+  <script src="src/BezierEngine.js"></script>
+  <script src="src/CharacterManager.js"></script>
+  <script src="src/Canvas.js"></script>
+  <script src="src/MathPanel.js"></script>
+  <script src="src/SimilarityEvaluator.js"></script>
+  <script src="src/ExportManager.js"></script>
+  <script src="src/GameUI.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
